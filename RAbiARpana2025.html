@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      min-width: 100vw;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #18191a;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+    .main-content {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    .slideshow-container {
+      width: 90vw;
+      max-width: 350px;
+      aspect-ratio: 3/4;
+      border-radius: 16px 16px 0 0;
+      overflow: hidden;
+      margin-bottom: -18px;
+      box-shadow: 0px 4px 30px rgba(0,0,0,0.4);
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .slideshow-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.5s;
+    }
+    .countdown-container {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0;
+      border-radius: 20px;
+      box-shadow: 0px 4px 20px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 2;
+      margin-top: 0;
+      width: 90vw;
+      max-width: 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      margin-bottom: 0;
+      margin-top: 0;
+      width: 100%;
+    }
+    .box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+      flex: 1 1 0;
+      background: rgba(30,30,30,0.25);
+      border-radius: 16px;
+      min-width: 0;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+      margin: 0 3px;
+      /* More transparency */
+    }
+    .time {
+      font-size: 2.1rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+      line-height: 1;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.35);
+    }
+    .label {
+      font-size: 1rem;
+      opacity: 0.7;
+      line-height: 1;
+    }
+    .glow-heart {
+      margin-top: 32px;
+      font-size: 70px;
+      color: #ff4d6d;
+      text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff99aa, 0 0 60px #ff4d6d;
+      animation: pulse 2s infinite;
+      z-index: 1;
+      display: block;
+      text-align: center;
+      pointer-events: none;
+    }
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff99aa, 0 0 60px #ff4d6d;
+      }
+      50% {
+        transform: scale(1.2);
+        text-shadow: 0 0 40px #ff4d6d, 0 0 80px #ff99aa, 0 0 100px #ff4d6d;
+      }
+    }
+    @media (max-width: 600px) {
+      .main-content {
+        gap: 0;
+      }
+      .slideshow-container, .countdown-container {
+        max-width: 95vw;
+        width: 95vw;
+      }
+      .glow-heart {
+        font-size: 50px;
+        margin-top: 20px;
+      }
+      .box {
+        padding: 12px 0;
+        font-size: 1.1rem;
+      }
+      .time {
+        font-size: 1.3rem;
+      }
+      .label {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-content">
+    <div class="slideshow-container">
+      <img class="slideshow-img" id="slideshow-img" src="https://imgur.com/EjrfWM9.jpg" alt="Slideshow Image">
+    </div>
+    <div class="countdown-container">
+      <div class="timer">
+        <div class="box">
+          <div class="time" id="days">0</div>
+          <div class="label">Days</div>
+        </div>
+        <div class="box">
+          <div class="time" id="hours">0</div>
+          <div class="label">Hours</div>
+        </div>
+        <div class="box">
+          <div class="time" id="minutes">0</div>
+          <div class="label">Minutes</div>
+        </div>
+        <div class="box">
+          <div class="time" id="seconds">0</div>
+          <div class="label">Seconds</div>
+        </div>
+      </div>
+    </div>
+    <div class="glow-heart">❤️</div>
+  </div>
+  <script>
+    // Slideshow functionality
+    const slideshowUrls = [
+      "https://imgur.com/EjrfWM9.jpg",
+      "https://imgur.com/GCjJYZb.jpg",
+      "https://imgur.com/4qN9NoX.jpg",
+      "https://imgur.com/wue8MOw.jpg",
+      "https://imgur.com/c7vqa02.jpg",
+      "https://imgur.com/NG76Ndc.jpg",
+      "https://imgur.com/4CgSoRf.jpg",
+      "https://imgur.com/nP2B1yw.jpg",
+      "https://imgur.com/gKxhWV7.jpg",
+      "https://imgur.com/KijbdxO.jpg",
+      "https://imgur.com/RbCjxcl.jpg",
+      "https://imgur.com/aKYjU2I.jpg",
+      "https://imgur.com/EtP0icb.jpg",
+      "https://imgur.com/7n35Xjx.jpg",
+      "https://imgur.com/GS1IqR2.jpg",
+      "https://imgur.com/ula8EIm.jpg",
+      "https://imgur.com/GNntCGq.jpg",
+      "https://imgur.com/bRNH80n.jpg"
+    ];
+    let slideIndex = 0;
+    function showSlide(idx) {
+      const img = document.getElementById('slideshow-img');
+      img.style.opacity = 0.4;
+      setTimeout(() => {
+        img.src = slideshowUrls[idx];
+        img.style.opacity = 1;
+      }, 100);
+    }
+    setInterval(() => {
+      slideIndex = (slideIndex + 1) % slideshowUrls.length;
+      showSlide(slideIndex);
+    }, 2000);
+    showSlide(slideIndex);
+
+    // Countdown functionality
+    function updateCountdown() {
+      const now = new Date();
+      const countdownDate = new Date("2025-12-07T00:00:00");
+      const diff = countdownDate - now;
+
+      if (diff <= 0) {
+        document.querySelector(".timer").innerHTML = "<h1>🎉 It's December 7, 2025! ❤️</h1>";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
